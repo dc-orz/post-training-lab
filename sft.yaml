@@ -1,0 +1,21 @@
+model: Qwen/Qwen2.5-0.5B
+data: data
+train: true
+fine_tune_type: lora
+adapter_path: adapters/sft
+mask_prompt: true
+seed: 41
+num_layers: 16
+lora_parameters:
+  keys: ["self_attn.q_proj", "self_attn.v_proj"]
+  rank: 8
+  scale: 20.0
+  dropout: 0.0
+batch_size: 4
+max_seq_length: 512
+iters: 120
+learning_rate: 0.0001
+steps_per_report: 10
+steps_per_eval: 30
+val_batches: -1
+save_every: 60

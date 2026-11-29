@@ -1,0 +1,32 @@
+Loading configuration file sft.yaml
+Loading pretrained model
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 2162.33it/s]
+Loading datasets
+Training
+Trainable parameters: 0.073% (0.360M/494.033M)
+Starting training..., iters: 120
+Calculating loss...: 0it [00:00, ?it/s]Calculating loss...: 1it [00:00,  2.98it/s]Calculating loss...: 3it [00:00,  7.20it/s]Calculating loss...: 6it [00:00, 12.01it/s]Calculating loss...: 9it [00:00, 14.99it/s]Calculating loss...: 9it [00:00, 11.78it/s]
+Iter 1: Val loss 3.580, Val took 0.801s
+Iter 10: Train loss 1.298, Learning Rate 1.000e-04, It/sec 4.002, Tokens/sec 261.359, Trained Tokens 653, Peak mem 2.389 GB
+Iter 20: Train loss 0.637, Learning Rate 1.000e-04, It/sec 10.208, Tokens/sec 667.630, Trained Tokens 1307, Peak mem 2.392 GB
+Calculating loss...: 0it [00:00, ?it/s]Calculating loss...: 3it [00:00, 21.13it/s]Calculating loss...: 6it [00:00, 21.23it/s]Calculating loss...: 9it [00:00, 19.82it/s]Calculating loss...: 9it [00:00, 20.17it/s]
+Iter 30: Val loss 0.535, Val took 0.448s
+Iter 30: Train loss 0.556, Learning Rate 1.000e-04, It/sec 10.724, Tokens/sec 698.118, Trained Tokens 1958, Peak mem 2.392 GB
+Iter 40: Train loss 0.532, Learning Rate 1.000e-04, It/sec 10.488, Tokens/sec 686.984, Trained Tokens 2613, Peak mem 2.392 GB
+Iter 50: Train loss 0.527, Learning Rate 1.000e-04, It/sec 11.261, Tokens/sec 737.570, Trained Tokens 3268, Peak mem 2.392 GB
+Calculating loss...: 0it [00:00, ?it/s]Calculating loss...: 2it [00:00, 19.01it/s]Calculating loss...: 5it [00:00, 19.72it/s]Calculating loss...: 8it [00:00, 20.50it/s]Calculating loss...: 9it [00:00, 20.34it/s]
+Iter 60: Val loss 0.541, Val took 0.444s
+Iter 60: Train loss 0.525, Learning Rate 1.000e-04, It/sec 10.502, Tokens/sec 684.742, Trained Tokens 3920, Peak mem 2.392 GB
+Iter 60: Saved adapter weights to adapters/sft/adapters.safetensors and adapters/sft/0000060_adapters.safetensors.
+Iter 70: Train loss 0.543, Learning Rate 1.000e-04, It/sec 10.481, Tokens/sec 686.530, Trained Tokens 4575, Peak mem 2.392 GB
+Iter 80: Train loss 0.515, Learning Rate 1.000e-04, It/sec 11.075, Tokens/sec 720.960, Trained Tokens 5226, Peak mem 2.394 GB
+Calculating loss...: 0it [00:00, ?it/s]Calculating loss...: 2it [00:00, 18.78it/s]Calculating loss...: 5it [00:00, 20.40it/s]Calculating loss...: 8it [00:00, 20.74it/s]Calculating loss...: 9it [00:00, 20.09it/s]
+Iter 90: Val loss 0.509, Val took 0.449s
+Iter 90: Train loss 0.506, Learning Rate 1.000e-04, It/sec 10.892, Tokens/sec 717.796, Trained Tokens 5885, Peak mem 2.394 GB
+Iter 100: Train loss 0.507, Learning Rate 1.000e-04, It/sec 11.075, Tokens/sec 719.881, Trained Tokens 6535, Peak mem 2.394 GB
+Iter 110: Train loss 0.504, Learning Rate 1.000e-04, It/sec 10.469, Tokens/sec 683.647, Trained Tokens 7188, Peak mem 2.394 GB
+Calculating loss...: 0it [00:00, ?it/s]Calculating loss...: 3it [00:00, 21.06it/s]Calculating loss...: 6it [00:00, 20.30it/s]Calculating loss...: 9it [00:00, 20.02it/s]Calculating loss...: 9it [00:00, 20.16it/s]
+Iter 120: Val loss 0.503, Val took 0.448s
+Iter 120: Train loss 0.504, Learning Rate 1.000e-04, It/sec 9.880, Tokens/sec 644.166, Trained Tokens 7840, Peak mem 2.394 GB
+Iter 120: Saved adapter weights to adapters/sft/adapters.safetensors and adapters/sft/0000120_adapters.safetensors.
+Saved final weights to adapters/sft/adapters.safetensors.

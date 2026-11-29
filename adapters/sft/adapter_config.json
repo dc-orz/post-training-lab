@@ -1,0 +1,45 @@
+{
+    "adapter_path": "adapters/sft",
+    "batch_size": 4,
+    "clear_cache_threshold": 0,
+    "config": "sft.yaml",
+    "data": "data",
+    "fine_tune_type": "lora",
+    "grad_accumulation_steps": 1,
+    "grad_checkpoint": false,
+    "iters": 120,
+    "learning_rate": 0.0001,
+    "lora_parameters": {
+        "keys": [
+            "self_attn.q_proj",
+            "self_attn.v_proj"
+        ],
+        "rank": 8,
+        "scale": 20.0,
+        "dropout": 0.0
+    },
+    "lr_schedule": null,
+    "mask_prompt": true,
+    "max_seq_length": 512,
+    "model": "Qwen/Qwen2.5-0.5B",
+    "num_layers": 16,
+    "optimizer": "adam",
+    "optimizer_config": {
+        "adam": {},
+        "adamw": {},
+        "muon": {},
+        "sgd": {},
+        "adafactor": {}
+    },
+    "project_name": null,
+    "report_to": null,
+    "resume_adapter_file": null,
+    "save_every": 60,
+    "seed": 41,
+    "steps_per_eval": 30,
+    "steps_per_report": 10,
+    "test": false,
+    "test_batches": 500,
+    "train": true,
+    "val_batches": -1
+}

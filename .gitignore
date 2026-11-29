@@ -1,0 +1,9 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+.vscode/
+/models/*
+!/models/qwen-base-native-eos/
+/models/qwen-base-native-eos/*
+!/models/qwen-base-native-eos/chat_template.jinja
