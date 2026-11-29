@@ -73,8 +73,14 @@ python3 evaluate.py --split test --adapter-path adapters/sft-native-eos --output
 
 第一版 SFT 在所有正确答案后都继续生成了文本。逐题输入、输出、目标和严格评分保存在 `runs/*-test.jsonl`，训练日志在同一目录。测试使用新工具名，覆盖相同的两种记录格式和 1–4 次尝试。
 
-## 5. 后续的偏好优化实验
+## 5. 为 DPO 采样偏好对
 
-从训练范围内另取题目，让 SFT 模型为每题采样几个回答。在评分器能够区分优劣的样本里，把正确回答记为 `chosen`，把格式相同但结论错的记为 `rejected`，两者共享一个 `prompt`。保留独立验证题。下一课可以用这些偏好对做 DPO，并和 SFT 对照。如果回答已经全对，就要增加更有区分度的训练案例。
+这轮只做推理。使用训练侧的工具名另造 24 道重试题，包含两种日志格式和 `failed`、`recovered` 两类结果。12 道保持 2–4 次尝试，12 道延长到 5–7 次。最终版 SFT 对每题采样 4 个回答，temperature 为 0.8，top-p 为 0.95。
+
+```sh
+python3 sample_preferences.py
+```
+
+查看 `runs/preference-pilot/candidates.jsonl` 中的实际回答和严格评分。对同一道题，脚本取第一条正确回答作为 `chosen`，取第一条 JSON 字段合规但结论或次数错误的回答作为 `rejected`，将两者与共同的 `prompt` 保存到 `pairs.jsonl`。每题最多留一对。全对说明这次采样缺少反例，全错则缺少正例。即使没配成对，候选记录也会保留，方便判断下一批训练数据该如何构造。偏好对采用 [TRL 对话偏好数据格式](https://huggingface.co/docs/trl/dataset_formats)。
 
 模型、Mac 训练参数与完整工业配方可参考 [Qwen 模型卡](https://huggingface.co/Qwen/Qwen2.5-0.5B)、[MLX LoRA 文档](https://github.com/ml-explore/mlx-lm/blob/main/mlx_lm/LORA.md) 和 [Tülu 3 论文](https://arxiv.org/abs/2411.15124)。
