@@ -1,0 +1,180 @@
+{
+  "beta": 0.1,
+  "learning_rate": 2e-05,
+  "seed": 29,
+  "epochs": 1,
+  "train_prompts": [
+    "lookup | 986 ms | timeout\nlookup | 745 ms | timeout\nlookup | 782 ms | timeout\nlookup | 127 ms | unavailable\nlookup | 967 ms | timeout",
+    "tool=search status=unavailable latency_ms=890\ntool=search status=timeout latency_ms=210\ntool=search status=timeout latency_ms=653\ntool=search status=timeout latency_ms=969\ntool=search status=success latency_ms=345",
+    "fetch | 640 ms | timeout\nfetch | 816 ms | timeout\nfetch | 326 ms | unavailable\nfetch | 705 ms | timeout\nfetch | 806 ms | unavailable\nfetch | 918 ms | timeout",
+    "tool=read status=timeout latency_ms=457\ntool=read status=timeout latency_ms=606\ntool=read status=timeout latency_ms=839\ntool=read status=unavailable latency_ms=181\ntool=read status=unavailable latency_ms=175\ntool=read status=success latency_ms=184",
+    "search | 58 ms | unavailable\nsearch | 712 ms | unavailable\nsearch | 59 ms | unavailable\nsearch | 955 ms | timeout\nsearch | 241 ms | unavailable\nsearch | 228 ms | unavailable\nsearch | 199 ms | timeout",
+    "tool=search status=unavailable latency_ms=78\ntool=search status=timeout latency_ms=782\ntool=search status=timeout latency_ms=213\ntool=search status=timeout latency_ms=45\ntool=search status=unavailable latency_ms=918\ntool=search status=unavailable latency_ms=789\ntool=search status=success latency_ms=678"
+  ],
+  "step_losses": [
+    0.6900334358215332,
+    0.5981388688087463,
+    0.4788155257701874,
+    0.39855659008026123,
+    0.4233495593070984,
+    0.27217045426368713
+  ],
+  "before": {
+    "rank_wins": 0,
+    "strict_correct": 0,
+    "mean_gap": -9.093400637308756,
+    "examples": [
+      {
+        "input": "tool=search status=timeout latency_ms=531\ntool=search status=timeout latency_ms=158\ntool=search status=timeout latency_ms=736\ntool=search status=unavailable latency_ms=382\ntool=search status=timeout latency_ms=71",
+        "expected": {
+          "outcome": "failed",
+          "attempts": 5
+        },
+        "rejected": "{\"outcome\": \"failed\", \"attempts\": 4}",
+        "output": "{\"outcome\": \"failed\", \"attempts\": 4}",
+        "correct": false,
+        "gap": -9.124988555908203,
+        "reference_gap": -9.124988555908203
+      },
+      {
+        "input": "search | 267 ms | timeout\nsearch | 26 ms | unavailable\nsearch | 203 ms | timeout\nsearch | 763 ms | timeout\nsearch | 173 ms | success",
+        "expected": {
+          "outcome": "recovered",
+          "attempts": 5
+        },
+        "rejected": "{\"outcome\": \"recovered\", \"attempts\": 4}",
+        "output": "{\"outcome\": \"recovered\", \"attempts\": 4}",
+        "correct": false,
+        "gap": -8.624994277954102,
+        "reference_gap": -8.624994277954102
+      },
+      {
+        "input": "tool=lookup status=unavailable latency_ms=305\ntool=lookup status=timeout latency_ms=299\ntool=lookup status=unavailable latency_ms=693\ntool=lookup status=timeout latency_ms=449\ntool=lookup status=timeout latency_ms=391\ntool=lookup status=unavailable latency_ms=515",
+        "expected": {
+          "outcome": "failed",
+          "attempts": 6
+        },
+        "rejected": "{\"outcome\": \"failed\", \"attempts\": 4}",
+        "output": "{\"outcome\": \"failed\", \"attempts\": 4}",
+        "correct": false,
+        "gap": -9.87508773803711,
+        "reference_gap": -9.87508773803711
+      },
+      {
+        "input": "search | 402 ms | unavailable\nsearch | 158 ms | timeout\nsearch | 356 ms | timeout\nsearch | 417 ms | unavailable\nsearch | 336 ms | timeout\nsearch | 207 ms | success",
+        "expected": {
+          "outcome": "recovered",
+          "attempts": 6
+        },
+        "rejected": "{\"outcome\": \"recovered\", \"attempts\": 4}",
+        "output": "{\"outcome\": \"recovered\", \"attempts\": 4}",
+        "correct": false,
+        "gap": -8.874847412109375,
+        "reference_gap": -8.874847412109375
+      },
+      {
+        "input": "tool=fetch status=timeout latency_ms=113\ntool=fetch status=unavailable latency_ms=329\ntool=fetch status=unavailable latency_ms=13\ntool=fetch status=timeout latency_ms=382\ntool=fetch status=timeout latency_ms=841\ntool=fetch status=timeout latency_ms=447\ntool=fetch status=timeout latency_ms=960",
+        "expected": {
+          "outcome": "failed",
+          "attempts": 7
+        },
+        "rejected": "{\"outcome\": \"failed\", \"attempts\": 4}",
+        "output": "{\"outcome\": \"failed\", \"attempts\": 4}",
+        "correct": false,
+        "gap": -7.498052597045898,
+        "reference_gap": -7.498052597045898
+      },
+      {
+        "input": "lookup | 558 ms | unavailable\nlookup | 331 ms | unavailable\nlookup | 476 ms | unavailable\nlookup | 218 ms | unavailable\nlookup | 756 ms | timeout\nlookup | 783 ms | timeout\nlookup | 604 ms | success",
+        "expected": {
+          "outcome": "recovered",
+          "attempts": 7
+        },
+        "rejected": "{\"outcome\": \"recovered\", \"attempts\": 4}",
+        "output": "{\"outcome\": \"recovered\", \"attempts\": 4}",
+        "correct": false,
+        "gap": -10.562433242797852,
+        "reference_gap": -10.562433242797852
+      }
+    ]
+  },
+  "after": {
+    "rank_wins": 6,
+    "strict_correct": 0,
+    "mean_gap": 0.7638171513875326,
+    "examples": [
+      {
+        "input": "tool=search status=timeout latency_ms=531\ntool=search status=timeout latency_ms=158\ntool=search status=timeout latency_ms=736\ntool=search status=unavailable latency_ms=382\ntool=search status=timeout latency_ms=71",
+        "expected": {
+          "outcome": "failed",
+          "attempts": 5
+        },
+        "rejected": "{\"outcome\": \"failed\", \"attempts\": 4}",
+        "output": "{\"outcome\": \"failed\", \"attempts\": 10}",
+        "correct": false,
+        "gap": 0.12066459655761719,
+        "reference_gap": -9.124988555908203
+      },
+      {
+        "input": "search | 267 ms | timeout\nsearch | 26 ms | unavailable\nsearch | 203 ms | timeout\nsearch | 763 ms | timeout\nsearch | 173 ms | success",
+        "expected": {
+          "outcome": "recovered",
+          "attempts": 5
+        },
+        "rejected": "{\"outcome\": \"recovered\", \"attempts\": 4}",
+        "output": "{\"outcome\": \"recovered\", \"attempts\": 6}",
+        "correct": false,
+        "gap": 0.5370140075683594,
+        "reference_gap": -8.624994277954102
+      },
+      {
+        "input": "tool=lookup status=unavailable latency_ms=305\ntool=lookup status=timeout latency_ms=299\ntool=lookup status=unavailable latency_ms=693\ntool=lookup status=timeout latency_ms=449\ntool=lookup status=timeout latency_ms=391\ntool=lookup status=unavailable latency_ms=515",
+        "expected": {
+          "outcome": "failed",
+          "attempts": 6
+        },
+        "rejected": "{\"outcome\": \"failed\", \"attempts\": 4}",
+        "output": "{\"outcome\": \"failed\", \"attempts\": 13}",
+        "correct": false,
+        "gap": 0.337554931640625,
+        "reference_gap": -9.87508773803711
+      },
+      {
+        "input": "search | 402 ms | unavailable\nsearch | 158 ms | timeout\nsearch | 356 ms | timeout\nsearch | 417 ms | unavailable\nsearch | 336 ms | timeout\nsearch | 207 ms | success",
+        "expected": {
+          "outcome": "recovered",
+          "attempts": 6
+        },
+        "rejected": "{\"outcome\": \"recovered\", \"attempts\": 4}",
+        "output": "{\"outcome\": \"recovered\", \"attempts\": 10}",
+        "correct": false,
+        "gap": 1.9393234252929688,
+        "reference_gap": -8.874847412109375
+      },
+      {
+        "input": "tool=fetch status=timeout latency_ms=113\ntool=fetch status=unavailable latency_ms=329\ntool=fetch status=unavailable latency_ms=13\ntool=fetch status=timeout latency_ms=382\ntool=fetch status=timeout latency_ms=841\ntool=fetch status=timeout latency_ms=447\ntool=fetch status=timeout latency_ms=960",
+        "expected": {
+          "outcome": "failed",
+          "attempts": 7
+        },
+        "rejected": "{\"outcome\": \"failed\", \"attempts\": 4}",
+        "output": "{\"outcome\": \"failed\", \"attempts\": 10}",
+        "correct": false,
+        "gap": 0.22922134399414062,
+        "reference_gap": -7.498052597045898
+      },
+      {
+        "input": "lookup | 558 ms | unavailable\nlookup | 331 ms | unavailable\nlookup | 476 ms | unavailable\nlookup | 218 ms | unavailable\nlookup | 756 ms | timeout\nlookup | 783 ms | timeout\nlookup | 604 ms | success",
+        "expected": {
+          "outcome": "recovered",
+          "attempts": 7
+        },
+        "rejected": "{\"outcome\": \"recovered\", \"attempts\": 4}",
+        "output": "{\"outcome\": \"recovered\", \"attempts\": 10}",
+        "correct": false,
+        "gap": 1.4191246032714844,
+        "reference_gap": -10.562433242797852
+      }
+    ]
+  }
+}

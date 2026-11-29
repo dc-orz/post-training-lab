@@ -35,15 +35,19 @@ def main():
             parser.error("--limit must be positive")
         rows = rows[:args.limit]
 
+    evaluate_rows(rows, args.model, args.adapter_path, args.output)
+
+
+def evaluate_rows(rows, model_path, adapter_path, output_path):
     from mlx_lm import generate, load
     from mlx_lm.sample_utils import make_sampler
 
-    model, tokenizer = load(args.model, adapter_path=args.adapter_path)
+    model, tokenizer = load(model_path, adapter_path=adapter_path)
     tokenizer.add_eos_token("<|im_end|>")
     sampler = make_sampler(temp=0)
     totals = Counter()
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    with args.output.open("w", encoding="utf-8") as output:
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    with output_path.open("w", encoding="utf-8") as output:
         for index, row in enumerate(rows, 1):
             messages = row["messages"]
             prompt = tokenizer.apply_chat_template(messages[:-1], add_generation_prompt=True)
@@ -58,7 +62,7 @@ def main():
                 print(json.dumps(record, ensure_ascii=False, indent=2))
     for name in ("json", "schema", "correct"):
         print(f"{name:7} {totals[name]}/{len(rows)} ({totals[name] / len(rows):.1%})")
-    print(args.output)
+    print(output_path)
 
 
 if __name__ == "__main__":
